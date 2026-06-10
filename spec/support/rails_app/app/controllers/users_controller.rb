@@ -1,12 +1,15 @@
 class UsersController < ApplicationController
-  prepend_before_filter :current_user,        only:   :exhibit
-  before_filter         :authenticate_user!,  except: [:accept, :exhibit]
+  prepend_before_action :current_user,        only:   :exhibit
+  before_action         :authenticate_user!,  except: [:accept, :exhibit]
 
   respond_to :html, :xml
 
   def index
     user_session[:cart] = "Cart"
-    respond_with(current_user)
+    respond_to do |format|
+      format.html
+      format.xml { render xml: "<user/>" }
+    end
   end
 
   def edit_form
@@ -14,7 +17,7 @@ class UsersController < ApplicationController
   end
 
   def update_form
-    render text: 'Update'
+    render plain: 'Update'
   end
 
   def accept
@@ -22,11 +25,11 @@ class UsersController < ApplicationController
   end
 
   def exhibit
-    render text: current_user ? "User is authenticated" : "User is not authenticated"
+    render plain: current_user ? "User is authenticated" : "User is not authenticated"
   end
 
   def expire
     user_session['last_request_at'] = 31.minutes.ago.utc
-    render text: 'User will be expired on next request'
+    render plain: 'User will be expired on next request'
   end
 end

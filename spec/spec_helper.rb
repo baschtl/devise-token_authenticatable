@@ -14,9 +14,9 @@ require 'support/helpers'
 require 'support/integration'
 require 'support/session_helper'
 
-# factory_girl_rails has to be required after the test rails app
+# factory_bot_rails has to be required after the test rails app
 # as it sets the right application root path
-require 'factory_girl_rails'
+require 'factory_bot_rails'
 
 # Do not show migration output
 ActiveRecord::Migration.verbose = false
@@ -27,12 +27,13 @@ RSpec.configure do |config|
   config.use_transactional_fixtures       = true
   config.run_all_when_everything_filtered = true
 
-  config.include FactoryGirl::Syntax::Methods
+  config.include FactoryBot::Syntax::Methods
 
   config.infer_spec_type_from_file_location!
 
   config.before(:suite) do
     # Do initial migration
-    ActiveRecord::Migrator.migrate(File.expand_path("support/rails_app/db/migrate/", File.dirname(__FILE__)))
+    migration_paths = [File.expand_path("support/rails_app/db/migrate/", File.dirname(__FILE__))]
+    ActiveRecord::MigrationContext.new(migration_paths).migrate
   end
 end

@@ -141,7 +141,7 @@ shared_examples "token authenticatable" do
       it "resets the authentication token" do
         expect(entity).to receive(:reset_authentication_token).once
 
-        entity.update_attributes(created_at: Time.now)
+        entity.update(created_at: Time.now)
       end
     end
 
@@ -149,7 +149,7 @@ shared_examples "token authenticatable" do
       it "does not reset the authentication token" do
         expect(entity).to_not receive(:reset_authentication_token)
 
-        entity.update_attributes(created_at: Time.now)
+        entity.update(created_at: Time.now)
       end
     end
 
@@ -169,7 +169,7 @@ shared_examples "token authenticatable" do
       it "sets the authentication token" do
         expect(entity).to receive(:ensure_authentication_token).once
 
-        entity.update_attributes(created_at: Time.now)
+        entity.update(created_at: Time.now)
       end
     end
 
@@ -177,7 +177,7 @@ shared_examples "token authenticatable" do
       it "does not set the authentication token" do
         expect(entity).to_not receive(:ensure_authentication_token)
 
-        entity.update_attributes(created_at: Time.now)
+        entity.update(created_at: Time.now)
       end
     end
   end

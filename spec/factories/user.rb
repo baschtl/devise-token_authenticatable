@@ -1,14 +1,14 @@
-FactoryGirl.define do
+FactoryBot.define do
 
   factory :user do
-    username              'testuser'
+    username              { 'testuser' }
     sequence(:email)      { |n| "user#{n}@domain.com" }
-    password              'some_password'
-    password_confirmation 'some_password'
+    password              { 'some_password' }
+    password_confirmation { 'some_password' }
     facebook_token        { SecureRandom.hex }
 
-    ignore do
-      confirm_account true
+    transient do
+      confirm_account { true }
     end
 
     after(:create) do |u, evaluator|

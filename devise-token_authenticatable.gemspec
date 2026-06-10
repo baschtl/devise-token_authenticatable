@@ -24,17 +24,15 @@ Gem::Specification.new do |spec|
 
   spec.add_dependency "devise",                         ">= 4.0.0", "< 6.0.0"
 
-  spec.add_development_dependency "rails",              "~> 4.2"
-  spec.add_development_dependency "rspec-rails",        "~> 3.0"
-  spec.add_development_dependency "pry",                "~> 0.10"
-  spec.add_development_dependency "factory_girl_rails", "~> 4.4"
-  spec.add_development_dependency "timecop",            "~> 0.7"
-  spec.add_development_dependency "bundler",            "~> 1.17"
+  spec.add_development_dependency "rails",              ">= 7.0", "< 9.0"
+  spec.add_development_dependency "rspec-rails",        ">= 6.0"
+  spec.add_development_dependency "pry",                "~> 0.14"
+  spec.add_development_dependency "factory_bot_rails",  "~> 6.0"
+  spec.add_development_dependency "timecop",            "~> 0.9"
 
   # Fix database connection with sqlite3 and jruby
   if    RUBY_ENGINE == 'ruby'
-    # Match rails's expected version constraint
-    spec.add_development_dependency "sqlite3",          "~> 1.3.6"
+    spec.add_development_dependency "sqlite3",          ">= 1.4"
   elsif RUBY_ENGINE == 'jruby'
     spec.add_development_dependency "activerecord-jdbcsqlite3-adapter"
   end

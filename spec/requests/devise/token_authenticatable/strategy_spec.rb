@@ -7,7 +7,7 @@ describe Devise::Strategies::TokenAuthenticatable do
         swap Devise::TokenAuthenticatable, token_authentication_key: :secret_token do
           sign_in_as_new_user_with_token
 
-          expect(response).to be_success
+          expect(response).to be_successful
         end
       end
 
@@ -32,15 +32,15 @@ describe Devise::Strategies::TokenAuthenticatable do
 
         it 'should be a success' do
           swap Devise::TokenAuthenticatable, token_authentication_key: :secret_token do
-            post exhibit_user_path(user), Devise::TokenAuthenticatable.token_authentication_key => user.authentication_token, user: { some: "data" }
+            post exhibit_user_path(user), params: { Devise::TokenAuthenticatable.token_authentication_key => user.authentication_token, user: { some: "data" } }
 
-            expect(response).to be_success
+            expect(response).to be_successful
           end
         end
 
         it 'should return proper data' do
           swap Devise::TokenAuthenticatable, token_authentication_key: :secret_token do
-            post exhibit_user_path(user), Devise::TokenAuthenticatable.token_authentication_key => user.authentication_token, user: { some: "data" }
+            post exhibit_user_path(user), params: { Devise::TokenAuthenticatable.token_authentication_key => user.authentication_token, user: { some: "data" } }
 
             expect(response.body).to eq('User is authenticated')
           end
@@ -48,7 +48,7 @@ describe Devise::Strategies::TokenAuthenticatable do
 
         it 'should authenticate user' do
           swap Devise::TokenAuthenticatable, token_authentication_key: :secret_token do
-            post exhibit_user_path(user), Devise::TokenAuthenticatable.token_authentication_key => user.authentication_token, user: { some: "data" }
+            post exhibit_user_path(user), params: { Devise::TokenAuthenticatable.token_authentication_key => user.authentication_token, user: { some: "data" } }
 
             expect(warden).to be_authenticated(:user)
           end
@@ -150,7 +150,7 @@ describe Devise::Strategies::TokenAuthenticatable do
           swap Devise, http_authenticatable: true do
             sign_in_as_new_user_with_token(http_auth: true)
 
-            expect(response).to be_success
+            expect(response).to be_successful
           end
         end
       end
@@ -194,7 +194,7 @@ describe Devise::Strategies::TokenAuthenticatable do
           swap Devise, http_authenticatable: true do
             sign_in_as_new_user_with_token(token_auth: true)
 
-            expect(response).to be_success
+            expect(response).to be_successful
           end
         end
       end
@@ -227,7 +227,7 @@ describe Devise::Strategies::TokenAuthenticatable do
             swap Devise, http_authenticatable: [:token] do
               sign_in_as_new_user_with_token(token_auth: true, token_options: { signature: signature, nonce: 'def' })
 
-              expect(response).to be_success
+              expect(response).to be_successful
             end
           end
         end

@@ -1,12 +1,12 @@
-FactoryGirl.define do
+FactoryBot.define do
 
   factory :admin do
     sequence(:email)      { |n| "admin#{n}@domain.com" }
-    password              'some_password'
-    password_confirmation 'some_password'
+    password              { 'some_password' }
+    password_confirmation { 'some_password' }
 
-    ignore do
-      confirm_account true
+    transient do
+      confirm_account { true }
     end
 
     after(:create) do |u, evaluator|
