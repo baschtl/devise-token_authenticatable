@@ -1,5 +1,11 @@
 source 'https://rubygems.org'
 
 gem 'rails', '~> 7.0.0'
+# Rails 7.0 is EOL and predates zeitwerk 2.7, which is not compatible
+# with its internals (FrozenError when modifying autoload paths).
+gem 'zeitwerk', '~> 2.6'
+# Rails 7.0's sqlite3 adapter still requires ~> 1.4 at runtime
+# while its rubygems constraint allows sqlite3 2.x.
+gem 'sqlite3', '< 2.0'
 
 gemspec path: '..'
