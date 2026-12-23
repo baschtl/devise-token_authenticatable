@@ -1,0 +1,13 @@
+source 'https://rubygems.org'
+
+# Lower-bound support check for the oldest Rails version that the
+# modernized test suite can run (rspec-rails 6 requires Rails >= 6.1),
+# exercising the gem with devise 4.x.
+gem 'rails', '~> 6.1.0'
+gem 'devise', '~> 4.9.0'
+# Rails 6.1's sqlite3 adapter still requires sqlite3 ~> 1.4 at runtime,
+# while the gem's own constraint allows sqlite3 2.x, which is not
+# compatible with Rails 6.1.
+gem 'sqlite3', '< 2.0'
+
+gemspec path: '..'

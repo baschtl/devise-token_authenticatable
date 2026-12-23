@@ -6,12 +6,13 @@ on:
 
 jobs:
   rspec:
-    name: Ruby ${{ matrix.ruby }} / Rails ${{ matrix.rails }}
+    name: Ruby ${{ matrix.ruby }} / Rails ${{ matrix.rails }}${{ matrix.devise && format(' (devise {0})', matrix.devise) || '' }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
         include:
+          - { ruby: '2.7', rails: '6.1', gemfile: 'gemfiles/rails_6_1.gemfile', devise: '4.9' }
           - { ruby: '3.1', rails: '7.0', gemfile: 'gemfiles/rails_7_0.gemfile' }
           - { ruby: '3.1', rails: '7.1', gemfile: 'gemfiles/rails_7_1.gemfile' }
           - { ruby: '3.2', rails: '7.2', gemfile: 'gemfiles/rails_7_2.gemfile' }
