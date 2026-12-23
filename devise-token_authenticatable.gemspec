@@ -12,7 +12,7 @@ Gem::Specification.new do |spec|
   spec.description   = %q{This gem provides the extracted Token Authenticatable module of devise.
                           It enables the user to sign in via an authentication token. This token
                           can be given via a query string or HTTP Basic Authentication.}
-  spec.summary       = %q{Provides authentication based on an authentication token for devise 3.2 and up.}
+  spec.summary       = %q{Provides authentication based on an authentication token for devise 4.0 and up.}
   spec.homepage      = "https://github.com/baschtl/devise-token_authenticatable"
   spec.license       = "MIT"
 
