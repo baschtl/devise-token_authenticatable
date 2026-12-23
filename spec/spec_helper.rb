@@ -34,6 +34,12 @@ RSpec.configure do |config|
   config.before(:suite) do
     # Do initial migration
     migration_paths = [File.expand_path("support/rails_app/db/migrate/", File.dirname(__FILE__))]
-    ActiveRecord::MigrationContext.new(migration_paths).migrate
+
+    if ActiveRecord::VERSION::MAJOR >= 7
+      ActiveRecord::MigrationContext.new(migration_paths).migrate
+    else
+      # Rails 6 requires the schema migration class as second argument
+      ActiveRecord::MigrationContext.new(migration_paths, ActiveRecord::SchemaMigration).migrate
+    end
   end
 end
