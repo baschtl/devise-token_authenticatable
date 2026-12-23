@@ -1,4 +1,4 @@
-class CreateTables < ActiveRecord::Migration[7.0]
+class CreateTables < ActiveRecord::Migration[6.1]
   def self.up
     create_table :users do |t|
       t.string :username
