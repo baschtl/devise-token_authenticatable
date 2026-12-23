@@ -5,6 +5,9 @@ source 'https://rubygems.org'
 # exercising the gem with devise 4.x.
 gem 'rails', '~> 6.1.0'
 gem 'devise', '~> 4.9.0'
+# concurrent-ruby 1.3.5+ no longer defines Logger, which Rails 6.1
+# expects to exist (fixed in Rails 7.1, see rails/rails#54264).
+gem 'concurrent-ruby', '< 1.3.5'
 # Rails 6.1's sqlite3 adapter still requires sqlite3 ~> 1.4 at runtime,
 # while the gem's own constraint allows sqlite3 2.x, which is not
 # compatible with Rails 6.1.
